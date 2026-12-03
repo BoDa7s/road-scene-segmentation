@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9f5">
+  <meta name="description" content="A road-scene segmentation study comparing SegFormer-B0 and PIDNet-S on BDD100K under a 50 millisecond prediction limit.">
+  <title>Road-scene segmentation | Computer vision study</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./study.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to study</a>
+  <header class="masthead">
+    <div class="page-width masthead-content">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Road-scene segmentation</a>
+      <nav aria-label="Project sections"><a href="#results">Results</a><a href="#methods">Method</a><a href="#slides">Slides</a><a class="repo-link" href="https://github.com/BoDa7s/road-scene-segmentation">GitHub</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero page-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="kicker"><span class="short-rule"></span>Computer vision study</p>
+        <h1 id="hero-title">Road-scene<br>segmentation</h1>
+        <p class="lead">Which model labels a street scene most accurately within 50 milliseconds? A comparison of SegFormer-B0 and PIDNet-S on BDD100K.</p>
+        <div class="hero-links"><a class="primary" href="#results">Explore the results</a><a class="secondary" href="#slides">View slides</a></div>
+      </div>
+      <figure class="hero-figure">
+        <div class="comparison" id="comparison">
+          <img class="camera" src="./assets/street-camera.webp" width="1024" height="576" alt="A dashcam view of a residential intersection, with STOP painted on the road.">
+          <img class="mask" src="./assets/street-labels.webp" width="1024" height="576" alt="Human segmentation labels color the road, sidewalk, trees, and sky.">
+          <span class="frame-label left-label">Camera image</span><span class="frame-label right-label">Human labels</span>
+          <div class="divider" aria-hidden="true"><span class="grip"><i></i><i></i></span></div>
+          <input id="reveal" class="reveal requires-js" type="range" min="0" max="100" value="46" aria-label="Percentage of camera image shown" aria-valuetext="46 percent camera image">
+        </div>
+        <figcaption><span>BDD100K validation image</span><span class="requires-js">Slide to compare</span></figcaption>
+      </figure>
+    </section>
+
+    <div class="summary-band">
+      <div class="page-width facts">
+        <div><span class="fact-value">7,000</span><span>Training images</span></div>
+        <div><span class="fact-value">1,000</span><span>Validation images</span></div>
+        <div><span class="fact-value">19</span><span>Pixel classes</span></div>
+        <div><span class="fact-value">50 <small>ms</small></span><span>Mean prediction limit</span></div>
+      </div>
+    </div>
+
+    <section class="page-width section results" id="results" aria-labelledby="results-title">
+      <div class="section-intro">
+        <p class="kicker">Validation results</p>
+        <h2 id="results-title">Accuracy within a time limit</h2>
+        <p>At 1024 × 576, SegFormer had the highest mean intersection over union (mIoU) under the 50 ms limit. PIDNet predicted the same size about three times faster.</p>
+      </div>
+      <div class="result-lede" id="selection" aria-live="polite" aria-atomic="true">
+        <div><span class="selection-label">Best within <span id="limit-readout">50</span> ms</span><strong id="winner">SegFormer-B0</strong></div>
+        <dl class="result-pair"><div><dt>Validation mIoU</dt><dd id="winner-score">43.44<span>%</span></dd></div><div><dt>Mean prediction time</dt><dd id="winner-time">37.53 <span>ms</span></dd></div></dl>
+      </div>
+      <div class="table-tools">
+        <p>Two models at three input sizes</p>
+        <fieldset class="budget requires-js"><legend>Time limit</legend><div class="choices"><label><input type="radio" name="budget" value="50" checked><span>50 ms</span></label><label><input type="radio" name="budget" value="20"><span>20 ms</span></label></div></fieldset>
+      </div>
+      <div class="table-wrap"><table class="result-table">
+        <caption class="visually-hidden">Validation mIoU and mean prediction time for the six measured configurations</caption>
+        <thead><tr><th scope="col">Model</th><th scope="col">Input size</th><th class="num" scope="col">mIoU</th><th class="num" scope="col">Mean time</th><th scope="col" class="qual">Time limit</th></tr></thead>
+        <tbody>
+          <tr data-time="18.33"><th scope="row">SegFormer-B0</th><td>640 × 360</td><td class="num">41.34%</td><td class="num">18.33 ms</td><td class="qual">Within</td></tr>
+          <tr data-time="37.53" class="picked"><th scope="row">SegFormer-B0</th><td>1024 × 576</td><td class="num">43.44%</td><td class="num">37.53 ms</td><td class="qual">Best within limit</td></tr>
+          <tr data-time="74.65"><th scope="row">SegFormer-B0</th><td>1280 × 720</td><td class="num">42.84%</td><td class="num">74.65 ms</td><td class="qual">Over</td></tr>
+          <tr data-time="10.44"><th scope="row">PIDNet-S</th><td>640 × 360</td><td class="num">38.10%</td><td class="num">10.44 ms</td><td class="qual">Within</td></tr>
+          <tr data-time="12.18"><th scope="row">PIDNet-S</th><td>1024 × 576</td><td class="num">41.39%</td><td class="num">12.18 ms</td><td class="qual">Within</td></tr>
+          <tr data-time="17.44"><th scope="row">PIDNet-S</th><td>1280 × 720</td><td class="num">41.04%</td><td class="num">17.44 ms</td><td class="qual">Within</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note" id="budget-note">Five of six configurations met the 50 ms limit. Both models scored highest at the middle input size.</p>
+    </section>
+
+    <section class="methods-section" id="methods" aria-labelledby="methods-title">
+      <div class="page-width section methods">
+        <div class="method-title"><p class="kicker">Method</p><h2 id="methods-title">How the comparison worked</h2></div>
+        <dl class="method-list">
+          <div><dt>Two approaches to pixel labels</dt><dd>SegFormer-B0 combines features from different image scales. PIDNet-S uses three convolutional branches to capture detail, context, and boundaries. Both predict the same 19 classes.</dd></div>
+          <div><dt>One training budget</dt><dd>Each model trained for 10,000 updates using four 512 × 512 crops per update. Each used its own optimizer and loss. All six evaluations used the same 1,000 labeled validation images.</dd></div>
+          <div><dt>One selection rule</dt><dd>Mean IoU averages the overlap between predicted and labeled pixels for each class, giving each class equal weight. The highest mean IoU among configurations averaging 50 ms or less determined the selection.</dd></div>
+          <div><dt>Timing on an NVIDIA T4</dt><dd>Timing used one prepared image at a time in full precision. After 20 warm-up runs, 100 predictions were timed, including resizing the output. Image loading and transfer took place before timing.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="page-width section error-section" aria-labelledby="errors-title">
+      <div class="error-copy">
+        <p class="kicker">Error analysis</p>
+        <h2 id="errors-title">Where both models struggled</h2>
+        <p>At 1024 × 576, neither model correctly labeled a rider, motorcycle, or train pixel across the validation set. Together, these classes made up about five of every 10,000 labeled pixels.</p>
+        <table class="error-table"><caption>Most frequent wrong label for each class</caption><thead><tr><th scope="col">Human label</th><th scope="col">Predicted</th><th scope="col" class="num">SegFormer</th><th scope="col" class="num">PIDNet</th></tr></thead>
+          <tbody><tr><th scope="row">Rider</th><td>Person</td><td class="num">69.9%</td><td class="num">71.5%</td></tr><tr><th scope="row">Motorcycle</th><td>Car</td><td class="num">81.2%</td><td class="num">50.0%</td></tr><tr><th scope="row">Train</th><td>Car</td><td class="num">75.1%</td><td class="num">72.5%</td></tr></tbody>
+        </table>
+        <p class="note">Each percentage is the share of that class’s labeled pixels assigned to the wrong label shown.</p>
+      </div>
+      <figure class="error-figure"><img src="./assets/rider-example.webp" loading="lazy" alt="Human annotations outline a scooter rider and the motorcycle as two separate classes." width="441" height="294"><figcaption>Human labels separate the rider and motorcycle in this BDD100K validation crop.</figcaption></figure>
+    </section>
+
+    <section class="slides-section" id="slides" aria-labelledby="slides-title">
+      <div class="page-width section">
+        <div class="slides-heading"><div><p class="kicker">Presentation</p><h2 id="slides-title">Project slides</h2></div><a class="secondary" href="./slides/road-scene-segmentation.pptx" download>Download PowerPoint</a></div>
+        <figure class="viewer" id="viewer" aria-label="Slide viewer" tabindex="0">
+          <img id="slide-image" src="./slides/slide-01.png" alt="Opening slide. Which model best balances accuracy and speed? A road camera image illustrates the task." loading="lazy" width="1280" height="720">
+          <figcaption class="viewer-tools">
+            <span class="slide-count" id="slide-count" aria-live="polite">1 / 9</span>
+            <label class="slide-jump requires-js"><span class="visually-hidden">Go to slide</span><select id="slide-select"><option value="0">Research question</option><option value="1">Why these two models?</option><option value="2">Dataset and training</option><option value="3">Validation results</option><option value="4">Accuracy and speed</option><option value="5">Road class comparison</option><option value="6">Rare-class errors</option><option value="7">Conclusion and future work</option><option value="8">Thank you</option></select></label>
+            <div class="viewer-nav requires-js"><button type="button" id="prev-slide" disabled>Previous</button><button type="button" id="next-slide">Next</button></div>
+          </figcaption>
+        </figure>
+        <noscript><p>Download the PowerPoint above to read all nine slides.</p></noscript>
+      </div>
+    </section>
+  </main>
+  <footer class="page-width footer">
+    <div><strong>Road-scene segmentation</strong><p>Educational computer vision project</p></div>
+    <div class="credits"><a href="https://github.com/BoDa7s/road-scene-segmentation">Project repository</a><a href="https://bdd-data.berkeley.edu/">BDD100K dataset</a><a href="./slides/BDD100K-NOTICE.txt">Image license</a><a href="https://github.com/NVlabs/SegFormer">SegFormer</a><a href="https://github.com/XuJiacong/PIDNet">PIDNet</a></div>
+  </footer>
+</body>
+</html>
