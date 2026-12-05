@@ -7,7 +7,7 @@
   <meta name="description" content="A road-scene segmentation study comparing SegFormer-B0 and PIDNet-S on BDD100K under a 50 millisecond prediction limit.">
   <title>Road-scene segmentation | Computer vision study</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=2">
   <script src="./study.js" defer></script>
 </head>
 <body>
@@ -21,8 +21,14 @@
   <main id="main">
     <section class="hero page-width" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="kicker">Computer vision study</p>
-        <h1 id="hero-title">Road-scene<br>segmentation</h1>
+        <div class="hero-heading">
+          <p class="kicker">CS 5243 Computer Vision · Fall 2026</p>
+          <h1 id="hero-title">Road-scene<br>segmentation</h1>
+        </div>
+        <div class="academic-credit">
+          <p><span>By <strong>Adam Ali</strong></span> <span>Course instructor <strong>Dr. Kevin Desai</strong></span></p>
+          <p>The University of Texas at San Antonio (UTSA)</p>
+        </div>
         <p class="lead">Which model labels a street scene most accurately within 50 milliseconds? A comparison of SegFormer-B0 and PIDNet-S on BDD100K.</p>
         <div class="hero-links"><a class="primary" href="#results">Explore the results</a><a class="secondary" href="#slides">View slides</a></div>
       </div>
@@ -74,13 +80,34 @@
         </tbody>
       </table></div>
       <p class="note" id="budget-note">Five of six configurations met the 50 ms limit. Both models scored highest at the middle input size.</p>
+      <figure class="tradeoff-chart" id="tradeoff-chart">
+        <img src="./assets/accuracy_latency.png" alt="Validation mean IoU plotted against mean GPU prediction time for SegFormer-B0 and PIDNet-S at three input sizes. Both models reach their highest scores at 1024 by 576." width="1050" height="600" loading="lazy">
+        <figcaption><span>Original notebook results. The dashed line marks the 50 ms prediction limit.</span><a href="./assets/accuracy_latency.png">View full-size chart</a></figcaption>
+      </figure>
     </section>
 
     <section class="methods-section" id="methods" aria-labelledby="methods-title">
       <div class="page-width section methods">
-        <div class="method-title"><p class="kicker">Method</p><h2 id="methods-title">How the comparison worked</h2></div>
+        <div class="method-title">
+          <p class="kicker">Method</p>
+          <h2 id="methods-title">How the comparison worked</h2>
+          <figure class="experiment-flow" id="experiment-flow" aria-label="Training and evaluation of the two models">
+            <div class="flow-shared">
+              <strong>One training set</strong>
+              <span>7,000 labeled BDD100K images</span>
+            </div>
+            <div class="flow-models">
+              <div><strong>SegFormer-B0</strong><span>Combines features from different image scales</span></div>
+              <div><strong>PIDNet-S</strong><span>Combines detail, context, and boundaries</span></div>
+            </div>
+            <div class="flow-shared">
+              <strong>One validation set</strong>
+              <span>1,000 images tested at three input sizes</span>
+            </div>
+            <figcaption>Both models predict one of 19 classes for each pixel.</figcaption>
+          </figure>
+        </div>
         <dl class="method-list">
-          <div><dt>Two approaches to pixel labels</dt><dd>SegFormer-B0 combines features from different image scales. PIDNet-S uses three convolutional branches to capture detail, context, and boundaries. Both predict the same 19 classes.</dd></div>
           <div><dt>One training budget</dt><dd>Each model trained for 10,000 updates using four 512 × 512 crops per update. Each used its own optimizer and loss. All six evaluations used the same 1,000 labeled validation images.</dd></div>
           <div><dt>One selection rule</dt><dd>Mean IoU averages the overlap between predicted and labeled pixels for each class, giving each class equal weight. The highest mean IoU among configurations averaging 50 ms or less determined the selection.</dd></div>
           <div><dt>Timing on an NVIDIA T4</dt><dd>Timing used one prepared image at a time in full precision. After 20 warm-up runs, 100 predictions were timed, including resizing the output. Image loading and transfer took place before timing.</dd></div>

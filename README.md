@@ -61,7 +61,7 @@ The script writes the [six-way comparison](results/comparison.csv), [per-class I
 
 ## Presentation and project page
 
-The [PowerPoint presentation](site/slides/road-scene-segmentation.pptx) and its slide previews are included with the project page. To review the project page locally from the repository root, run:
+Explore the [live project page](https://boda7s.github.io/road-scene-segmentation/) for the interactive model comparison and [nine-slide presentation](https://boda7s.github.io/road-scene-segmentation/#slides), or [download the PowerPoint](site/slides/road-scene-segmentation.pptx). To review the project page locally from the repository root, run:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory site
