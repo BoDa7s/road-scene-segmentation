@@ -60,4 +60,4 @@ Open [the local project page](http://127.0.0.1:8000/). The static website files 
 
 ## Credits
 
-The images and labels come from [BDD100K](https://www.bdd100k.com/). The [BDD100K notice](site/slides/BDD100K-NOTICE.txt) accompanies the dataset examples in the slides. The project uses [MMSegmentation](https://github.com/open-mmlab/mmsegmentation) implementations of [SegFormer](https://arxiv.org/abs/2105.15203) and [PIDNet](https://arxiv.org/abs/2206.02066).
+The images and labels come from [BDD100K](https://www.bdd100k.com/). The project uses [MMSegmentation](https://github.com/open-mmlab/mmsegmentation) implementations of [SegFormer](https://arxiv.org/abs/2105.15203) and [PIDNet](https://arxiv.org/abs/2206.02066).
