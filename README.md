@@ -69,6 +69,14 @@ python -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open [the local project page](http://127.0.0.1:8000/). The static website files are under [site/](site/).
 
+## Academic context
+
+This study was developed as the final project for CS 5243 (Computer Vision) at The University of Texas at San Antonio (UTSA) in Fall 2026.
+
+**Author**  Adam Ali
+
+**Course instructor**  Dr. Kevin Desai
+
 ## Credits
 
 The images and labels come from [BDD100K](https://www.bdd100k.com/). The project uses [MMSegmentation](https://github.com/open-mmlab/mmsegmentation) implementations of [SegFormer](https://arxiv.org/abs/2105.15203) and [PIDNet](https://arxiv.org/abs/2206.02066).
