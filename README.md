@@ -1,5 +1,7 @@
 # Road-scene semantic segmentation on BDD100K
 
+**[Open the project website](https://boda7s.github.io/road-scene-segmentation/)**
+
 Which model gives the highest segmentation accuracy while averaging 50 milliseconds or less per image? This project compares SegFormer-B0 and PIDNet-S at three input resolutions on the same 1,000 human-labeled validation images. Accuracy is the mean intersection over union (mIoU) across 19 classes, with each class weighted equally.
 
 **SegFormer-B0 at 1024 × 576 was the most accurate setup within the limit**. It reached 43.44% mIoU in 37.53 ms per image. At the same resolution PIDNet-S was about three times as fast, at 12.18 ms, and reached 41.39% mIoU.
@@ -61,13 +63,13 @@ The script writes the [six-way comparison](results/comparison.csv), [per-class I
 
 ## Presentation and project page
 
-Explore the [live project page](https://boda7s.github.io/road-scene-segmentation/) for the interactive model comparison and [nine-slide presentation](https://boda7s.github.io/road-scene-segmentation/#slides), or [download the PowerPoint](site/slides/road-scene-segmentation.pptx). To review the project page locally from the repository root, run:
+Explore the [interactive model comparison](https://boda7s.github.io/road-scene-segmentation/#results), [view the nine-slide presentation](https://boda7s.github.io/road-scene-segmentation/#slides), or [download the PowerPoint](https://boda7s.github.io/road-scene-segmentation/slides/road-scene-segmentation.pptx). To review the project page locally from the repository root, run:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-Open [the local project page](http://127.0.0.1:8000/). The static website files are under [site/](site/).
+With that server running, open `http://127.0.0.1:8000/` on the same computer. The static website files are under [site/](site/).
 
 ## Academic context
 
@@ -79,4 +81,4 @@ This study was developed as the final project for CS 5243 (Computer Vision) at T
 
 ## Credits
 
-The images and labels come from [BDD100K](https://www.bdd100k.com/). The project uses [MMSegmentation](https://github.com/open-mmlab/mmsegmentation) implementations of [SegFormer](https://arxiv.org/abs/2105.15203) and [PIDNet](https://arxiv.org/abs/2206.02066).
+The images and labels come from [BDD100K](https://github.com/bdd100k/bdd100k). The project uses [MMSegmentation](https://github.com/open-mmlab/mmsegmentation) implementations of [SegFormer](https://arxiv.org/abs/2105.15203) and [PIDNet](https://arxiv.org/abs/2206.02066).
