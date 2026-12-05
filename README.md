@@ -24,25 +24,17 @@ These rare classes occupy a small fraction of labeled pixels. Overall pixel accu
 
 The models trained on the BDD100K semantic segmentation split (7,000 training images) for 10,000 optimizer updates each. Training used 512 × 512 crops, two crops per microbatch and two microbatches per update. The evaluation used the final trained models at all three input sizes. The results reflect one training run per model and selection on the validation split.
 
-## Reproduce the tables
+## Review or rerun the notebook
 
-With Python 3.10 or later, run this command from the repository root. It uses the Python standard library and the included [confusion matrices and timing samples](results/raw/), so this step can run on a CPU without downloading the dataset.
-
-```sh
-python scripts/build_results.py
-```
-
-The script writes the [six-way comparison](results/comparison.csv), [per-class IoUs](results/per_class_iou.csv), and [rare-class error counts and percentages](results/rare_class_errors.csv). The `miou` and `iou` columns are fractions; multiply by 100 to compare them with the percentages above.
-
-## Train and evaluate the models
-
-**[Open the notebook in Google Colab](https://colab.research.google.com/github/BoDa7s/road-scene-segmentation/blob/main/notebooks/road_scene_segmentation.ipynb)** to see the original run's saved outputs, including the validation results and figures, before running any cells. If Colab asks for repository access, you can also download [the notebook from GitHub](notebooks/road_scene_segmentation.ipynb) and open it through **File > Upload notebook** in Colab.
+**[Open in Google Colab](https://colab.research.google.com/github/BoDa7s/road-scene-segmentation/blob/main/notebooks/road_scene_segmentation.ipynb)** to read the original T4 results. The six model and resolution scores, dataset preview, and validation chart are visible as soon as the notebook opens. You can also open [the notebook file](notebooks/road_scene_segmentation.ipynb) through **File > Upload notebook** in Colab.
 
 ### Rerun with the original dataset ZIP
 
 1. In Colab, choose **Runtime > Change runtime type** and select a T4 GPU if available. The original experiment used a T4, FP32 and random seed `5243`.
 2. Choose **Runtime > Run all**. The notebook downloads the [shared dataset ZIP](https://drive.google.com/file/d/1b5N5qN77f7P7nWe0ilRfm6Z2MhMyLwnd/view?usp=sharing) used in the original run. It verifies the download against the original byte count and SHA-256 checksum before extraction. The ZIP contains BDD100K images and labels under the [dataset terms](https://github.com/bdd100k/bdd100k/blob/master/doc/source/license.rst).
-3. The notebook installs the pinned software, checks the data, trains both models, and evaluates all six configurations. Download the results archive from the final cell before the runtime expires.
+3. Colab installs the pinned software and checks the dataset automatically. Each model trains for 10,000 optimizer updates. The final cell compares the models at all three input sizes and displays the validation results.
+
+To download the checkpoints, logs, and results after the run, add a code cell at the end and run `download_run_archive()`. This download is optional.
 
 The saved outputs show what the original run produced. To reproduce the **reported numbers exactly** from its saved measurements, use the [table-building command](#reproduce-the-tables). A fresh training run uses the same data, seed, model settings, and evaluation procedure. GPU operations and runtime conditions can vary, so new scores and especially millisecond timings can differ. [Recorded runtime](environment/measured-runtime.json) · [PyTorch reproducibility notes](https://docs.pytorch.org/docs/2.1/notes/randomness.html)
 
@@ -56,6 +48,16 @@ The saved outputs show what the original run produced. To reproduce the **report
    ```
 
 3. Upload the resulting ZIP to `/content/bdd100k-seg.zip` in Colab. In the experiment settings cell, set `DATASET_SOURCE = "local"`, then choose **Runtime > Run all**.
+
+## Reproduce the tables
+
+With Python 3.10 or later, run this command from the repository root. It uses the Python standard library and the included [confusion matrices and timing samples](results/raw/), so this step can run on a CPU without downloading the dataset.
+
+```sh
+python scripts/build_results.py
+```
+
+The script writes the [six-way comparison](results/comparison.csv), [per-class IoUs](results/per_class_iou.csv), and [rare-class error counts and percentages](results/rare_class_errors.csv). The `miou` and `iou` columns are fractions. Multiply by 100 to compare them with the percentages above.
 
 ## Presentation and project page
 
