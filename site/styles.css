@@ -49,8 +49,7 @@ nav a {text-decoration: none; padding-block: .7rem}
 nav a:hover, .credits a:hover {color: var(--green); text-decoration: underline}
 nav .repo-link {border: 1px solid #8a9f90; border-radius: 4px; padding: .55rem 1.05rem}
 .hero {display: grid; align-items: center; grid-template-columns: minmax(0,.92fr) minmax(0,1.22fr); gap: clamp(2.2rem, 5vw, 5.25rem); padding-block: clamp(3.6rem, 7vw, 6.6rem) clamp(3.3rem, 6vw, 5.1rem)}
-.kicker {display: flex; align-items: center; gap: .6rem; color: var(--green); font-size: .78rem; font-weight: 760; letter-spacing: .115em; text-transform: uppercase; margin: 0 0 1.1rem; line-height: 1.35}
-.short-rule {width: 1.75rem; height: 2px; background: var(--green)}
+.kicker {color: var(--green); font-size: .78rem; font-weight: 760; letter-spacing: .115em; text-transform: uppercase; margin: 0 0 1.1rem; line-height: 1.35}
 h1,h2,p,figure,dl,dd {margin: 0}
 h1 {font-size: clamp(3.05rem, 5.8vw, 5.6rem); font-weight: 590; letter-spacing: -.045em; line-height: .98}
 .lead {color: var(--muted); margin-top: 1.45rem; font-size: clamp(1.05rem, 1.38vw, 1.27rem); max-width: 36ch; line-height: 1.52; letter-spacing: -.02em}
