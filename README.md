@@ -36,17 +36,26 @@ The script writes the [six-way comparison](results/comparison.csv), [per-class I
 
 ## Train and evaluate the models
 
-1. Obtain **10K Images** and **Semantic Segmentation** through the [BDD100K download instructions](https://github.com/bdd100k/bdd100k/blob/master/doc/source/download.rst). Extract both downloads. Use the single-channel semantic class-ID masks for training and validation.
-2. From the repository root, package the dataset using the command below. Adjust the two input paths to your extracted directories. The helper checks the image split identifiers and pairs the masks with their images.
+**[Open the notebook in Google Colab](https://colab.research.google.com/github/BoDa7s/road-scene-segmentation/blob/main/notebooks/road_scene_segmentation.ipynb)** to see the original run's saved outputs, including the validation results and figures, before running any cells. If Colab asks for repository access, you can also download [the notebook from GitHub](notebooks/road_scene_segmentation.ipynb) and open it through **File > Upload notebook** in Colab.
+
+### Rerun with the original dataset ZIP
+
+1. In Colab, choose **Runtime > Change runtime type** and select a T4 GPU if available. The original experiment used a T4, FP32 and random seed `5243`.
+2. Choose **Runtime > Run all**. The notebook downloads the [shared dataset ZIP](https://drive.google.com/file/d/1b5N5qN77f7P7nWe0ilRfm6Z2MhMyLwnd/view?usp=sharing) used in the original run. It verifies the download against the original byte count and SHA-256 checksum before extraction. The ZIP contains BDD100K images and labels under the [dataset terms](https://github.com/bdd100k/bdd100k/blob/master/doc/source/license.rst).
+3. The notebook installs the pinned software, checks the data, trains both models, and evaluates all six configurations. Download the results archive from the final cell before the runtime expires.
+
+The saved outputs show what the original run produced. To reproduce the **reported numbers exactly** from its saved measurements, use the [table-building command](#reproduce-the-tables). A fresh training run uses the same data, seed, model settings, and evaluation procedure. GPU operations and runtime conditions can vary, so new scores and especially millisecond timings can differ. [Recorded runtime](environment/measured-runtime.json) · [PyTorch reproducibility notes](https://docs.pytorch.org/docs/2.1/notes/randomness.html)
+
+### Alternative: use the official BDD100K downloads
+
+1. Obtain **10K Images** and **Semantic Segmentation** through the [BDD100K download instructions](https://github.com/bdd100k/bdd100k/blob/master/doc/source/download.rst). Extract both downloads and use the single-channel semantic class-ID masks for training and validation.
+2. From the repository root, package the dataset with the command below. Adjust the two input paths to your extracted directories. The helper checks the image split identifiers and pairs each mask with its image.
 
    ```sh
    python scripts/prepare_dataset.py --images bdd100k/images/10k --masks bdd100k/labels/sem_seg/masks --output bdd100k-seg.zip
    ```
 
-3. Open [the experiment notebook](notebooks/road_scene_segmentation.ipynb) in Google Colab, select a GPU runtime, and upload the prepared ZIP to `/content/bdd100k-seg.zip`. A T4 matches the original timing hardware.
-4. Run the notebook cells in order. They install the pinned software in an isolated environment, check the dataset, run a small training check, train both models, and evaluate all six configurations. Allow the full training run to finish. Download the results archive from the final cell before the runtime expires.
-
-The [recorded runtime](environment/measured-runtime.json) documents the original experiment. The timings above apply to that run; hardware and software changes can affect a new measurement.
+3. Upload the resulting ZIP to `/content/bdd100k-seg.zip` in Colab. In the experiment settings cell, set `DATASET_SOURCE = "local"`, then choose **Runtime > Run all**.
 
 ## Presentation and project page
 
